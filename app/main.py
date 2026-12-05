@@ -12,6 +12,7 @@ from fastapi.concurrency import run_in_threadpool
 
 from app.cache import redis_connection, semantic_cache, should_bypass_cache
 from app.config import settings
+from app.llm_clients import LLMClientError, generate_with_fallback
 from app.schemas import ChatResponse, HealthResponse, PromptRequest
 
 logger = logging.getLogger(__name__)
@@ -71,10 +72,10 @@ async def proxy_chat(
     request: PromptRequest,
     background_tasks: BackgroundTasks,
 ) -> ChatResponse:
-    """Check semantic cache first, otherwise forward to Ollama and cache in background."""
+    """Check semantic cache first, otherwise route to local SLM or Frontier LLM."""
     start_time = time.perf_counter()
 
-    bypass_cache = should_bypass_cache(request.prompt)
+    bypass_cache = should_bypass_cache(request.prompt) or request.force_frontier
     vector_bytes: bytes | None = None
 
     if not bypass_cache and semantic_cache.is_model_loaded:
@@ -90,30 +91,13 @@ async def proxy_chat(
                 latency_ms=latency_ms,
             )
 
-    payload = {
-        "model": settings.local_model,
-        "messages": [{"role": "user", "content": request.prompt}],
-        "stream": False,
-    }
-
-    async with httpx.AsyncClient(timeout=60.0) as client:
-        try:
-            response = await client.post(settings.ollama_url, json=payload)
-            response.raise_for_status()
-            data = response.json()
-        except httpx.RequestError as e:
-            raise HTTPException(
-                status_code=503,
-                detail=f"Ollama is not reachable: {e}",
-            ) from e
-        except httpx.HTTPStatusError as e:
-            raise HTTPException(
-                status_code=e.response.status_code,
-                detail=f"Ollama returned an error: {e.response.text}",
-            ) from e
-
-    answer = data["choices"][0]["message"]["content"]
-    routed_to = f"local_slm ({settings.local_model})"
+    try:
+        answer, routed_to = await generate_with_fallback(
+            request.prompt,
+            force_frontier=request.force_frontier,
+        )
+    except LLMClientError as exc:
+        raise HTTPException(status_code=exc.status_code, detail=str(exc)) from exc
 
     if not bypass_cache and vector_bytes is not None:
         background_tasks.add_task(

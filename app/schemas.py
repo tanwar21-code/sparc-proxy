@@ -9,6 +9,7 @@ class PromptRequest(BaseModel):
     """Incoming prompt payload for chat completions."""
 
     prompt: str
+    force_frontier: bool = False
 
 
 class ChatResponse(BaseModel):

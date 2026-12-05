@@ -1,13 +1,64 @@
 """FastAPI entrypoint for SPARC Proxy."""
 
+from contextlib import asynccontextmanager
+import logging
 import time
+from urllib.parse import urlsplit
+
 import httpx
 from fastapi import FastAPI, HTTPException
 
+from app.cache import redis_connection
 from app.config import settings
-from app.schemas import ChatResponse, PromptRequest
+from app.schemas import ChatResponse, HealthResponse, PromptRequest
 
-app = FastAPI(title="SPARC Proxy - Phase 1")
+logger = logging.getLogger(__name__)
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    """Check Redis connectivity on startup without failing if Redis is unavailable."""
+    is_redis_ready = await redis_connection.ping()
+    if is_redis_ready:
+        logger.info("Connected to Redis at %s", settings.redis_url)
+    else:
+        logger.warning(
+            "Starting SPARC Proxy in degraded mode: Redis is unreachable; "
+            "requests will pass directly to the LLM."
+        )
+    try:
+        yield
+    finally:
+        await redis_connection.close()
+
+
+app = FastAPI(title="SPARC Proxy", lifespan=lifespan)
+
+
+async def _check_ollama_status() -> str:
+    """Return 'connected' if the Ollama server responds, otherwise 'degraded'."""
+    parts = urlsplit(settings.ollama_url)
+    tags_url = f"{parts.scheme}://{parts.netloc}/api/tags"
+    async with httpx.AsyncClient(timeout=2.0) as client:
+        try:
+            response = await client.get(tags_url)
+            response.raise_for_status()
+            return "connected"
+        except (httpx.RequestError, httpx.HTTPStatusError) as exc:
+            logger.warning("Ollama health check failed (%s): %s", tags_url, exc)
+            return "degraded"
+
+
+@app.get("/health", response_model=HealthResponse)
+async def health_check() -> HealthResponse:
+    """Report live health status for the API, Redis cache, and Ollama."""
+    redis_ok = await redis_connection.ping()
+    ollama_status = await _check_ollama_status()
+    return HealthResponse(
+        api="ok",
+        redis="connected" if redis_ok else "degraded",
+        ollama=ollama_status,
+    )
 
 
 @app.post("/v1/chat/completions", response_model=ChatResponse)

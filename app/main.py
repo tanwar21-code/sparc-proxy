@@ -1,14 +1,16 @@
 """FastAPI entrypoint for SPARC Proxy."""
 
+import asyncio
 from contextlib import asynccontextmanager
 import logging
 import time
 from urllib.parse import urlsplit
 
 import httpx
-from fastapi import FastAPI, HTTPException
+from fastapi import BackgroundTasks, FastAPI, HTTPException
+from fastapi.concurrency import run_in_threadpool
 
-from app.cache import redis_connection
+from app.cache import redis_connection, semantic_cache, should_bypass_cache
 from app.config import settings
 from app.schemas import ChatResponse, HealthResponse, PromptRequest
 
@@ -17,10 +19,13 @@ logger = logging.getLogger(__name__)
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
-    """Check Redis connectivity on startup without failing if Redis is unavailable."""
+    """Load the embedding model once and ensure the Redis vector index on startup."""
+    await asyncio.to_thread(semantic_cache.load_model)
+
     is_redis_ready = await redis_connection.ping()
     if is_redis_ready:
         logger.info("Connected to Redis at %s", settings.redis_url)
+        await semantic_cache.ensure_index()
     else:
         logger.warning(
             "Starting SPARC Proxy in degraded mode: Redis is unreachable; "
@@ -62,9 +67,28 @@ async def health_check() -> HealthResponse:
 
 
 @app.post("/v1/chat/completions", response_model=ChatResponse)
-async def proxy_chat(request: PromptRequest) -> ChatResponse:
-    """Forward prompt to the configured local Ollama model and return response metadata."""
+async def proxy_chat(
+    request: PromptRequest,
+    background_tasks: BackgroundTasks,
+) -> ChatResponse:
+    """Check semantic cache first, otherwise forward to Ollama and cache in background."""
     start_time = time.perf_counter()
+
+    bypass_cache = should_bypass_cache(request.prompt)
+    vector_bytes: bytes | None = None
+
+    if not bypass_cache and semantic_cache.is_model_loaded:
+        vector_bytes = await run_in_threadpool(semantic_cache.embed, request.prompt)
+        cache_hit = await semantic_cache.lookup(vector_bytes)
+        if cache_hit is not None:
+            latency_ms = round((time.perf_counter() - start_time) * 1000, 2)
+            return ChatResponse(
+                answer=cache_hit.answer,
+                routed_to="semantic_cache",
+                cache_hit=True,
+                similarity_score=round(cache_hit.similarity_score, 4),
+                latency_ms=latency_ms,
+            )
 
     payload = {
         "model": settings.local_model,
@@ -88,12 +112,24 @@ async def proxy_chat(request: PromptRequest) -> ChatResponse:
                 detail=f"Ollama returned an error: {e.response.text}",
             ) from e
 
-    latency_ms = round((time.perf_counter() - start_time) * 1000, 2)
     answer = data["choices"][0]["message"]["content"]
+    routed_to = f"local_slm ({settings.local_model})"
+
+    if not bypass_cache and vector_bytes is not None:
+        background_tasks.add_task(
+            semantic_cache.store,
+            request.prompt,
+            answer,
+            routed_to,
+            vector_bytes,
+        )
+
+    latency_ms = round((time.perf_counter() - start_time) * 1000, 2)
 
     return ChatResponse(
         answer=answer,
-        routed_to=f"local_slm ({settings.local_model})",
+        routed_to=routed_to,
         cache_hit=False,
+        similarity_score=None,
         latency_ms=latency_ms,
     )

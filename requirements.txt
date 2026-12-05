@@ -4,3 +4,4 @@ numpy==2.5.5
 pydantic-settings==2.16.4
 python-dotenv==1.2.4
 redis==8.2.0
+sentence-transformers==6.3.0

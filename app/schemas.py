@@ -12,11 +12,12 @@ class PromptRequest(BaseModel):
 
 
 class ChatResponse(BaseModel):
-    """Standardized proxy response with routing and latency metadata."""
+    """Standardized proxy response with routing, cache, and latency metadata."""
 
     answer: str
     routed_to: str
     cache_hit: bool = False
+    similarity_score: float | None = None
     latency_ms: float
 
 

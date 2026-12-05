@@ -1,0 +1,44 @@
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Python cache & bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+*.sqlite3-journal
+
+# Local model caches & weights
+models/
+model_cache/
+.cache/
+.huggingface/
+hf_cache/
+ollama_models/
+*.gguf
+*.bin
+*.safetensors
+*.pt
+*.pth
+
+# IDE / OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

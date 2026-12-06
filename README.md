@@ -192,7 +192,7 @@ Example response:
 # Regenerate 600-prompt dataset (then upload training/train_router_colab.ipynb to Colab T4)
 python training/generate_dataset.py
 
-# Run 3-minute Locust stress test (50 concurrent users) and export README table
+# Run 3-minute Locust stress test (50 concurrent users) and export README table in
 python -m locust -f load_test/locustfile.py --headless -u 50 -r 5 -t 3m --host http://127.0.0.1:8000
 python load_test/export_benchmarks.py
-```
+``` 

@@ -1,0 +1,601 @@
+prompt,label
+Prove that Count-Min Sketch satisfies epsilon-delta frequency approximation guarantees.,1
+"Evaluate local SLM + Frontier LLM hybrid proxy routing vs single-model distillation on cost, accuracy, and maintenance, detailing concrete trade-offs, edge cases, and production recommendations.",1
+"Fix PostgreSQL autovacuum bloat and transaction ID wraparound risk on a write-heavy telemetry table, explaining execution plans and complexity trade-offs.",1
+"Eliminate lock contention on a hot PostgreSQL inventory table using SKIP LOCKED, advisory locks, or sharded counters, explaining execution plans and complexity trade-offs.",1
+"Design a high-throughput event ingestion pipeline with Kafka partitioning and dead-letter queues and explain the failure modes, bottlenecks, and race conditions.",1
+"Tune connection pooling (PgBouncer transaction mode) to handle 10k concurrent microservices without prepared-statement conflicts, explaining execution plans and complexity trade-offs.",1
+Summarize this in one sentence: Learning basic cooking techniques like roasting and stir-frying makes everyday weeknight meals fast and healthy.,0
+Translate 'Have a safe trip home.' into French.,0
+"Optimize a slow Python XML/HTML scraper pipeline using lxml streaming iterparse and bounded memory, explaining execution plans and complexity trade-offs.",1
+"Design a search autocomplete engine using tries, prefix sharding, and personalized ranking and explain the failure modes, bottlenecks, and race conditions.",1
+Write a friendly short email to ask a teammate to review my short pull request.,0
+How do I hard-boil an egg cleanly?,0
+"Evaluate gRPC HTTP/2 protobuf vs REST JSON vs GraphQL for internal service-to-service vs public mobile APIs, detailing concrete trade-offs, edge cases, and production recommendations.",1
+Prove by strong induction and loop invariants that merge sort runs in O(n log n) worst-case time.,1
+Translate 'How long does the bus take?' into Italian.,0
+Define orbit in simple terms.,0
+"Profile and eliminate excessive GC pauses in a Python streaming aggregator creating millions of short-lived dicts, explaining execution plans and complexity trade-offs.",1
+"Diagnose and fix a convex hull Graham scan failing collinear boundary points near the pivot, including edge cases and verification steps.",1
+"Compare PostgreSQL MVCC snapshot isolation vs Serializable Snapshot Isolation (SSI) on write skew anomalies, detailing concrete trade-offs, edge cases, and production recommendations.",1
+"Design a fraud graph analytics service running incremental k-hop neighborhood queries and explain the failure modes, bottlenecks, and race conditions.",1
+"Analyze memory-mapped I/O (mmap) vs explicit pread/pwrite buffer pools in database engines (following Andy Pavlo's critique), detailing concrete trade-offs, edge cases, and production recommendations.",1
+"Optimize a multi-CTE analytical SQL query computing 7-day rolling retention cohorts across 1B events, explaining execution plans and complexity trade-offs.",1
+"Design a payment idempotency gateway resilient to client retries and partial network failures and explain the failure modes, bottlenecks, and race conditions.",1
+Prove the correctness and O(V^2 E) worst-case time bound of Edmonds-Karp maximum flow algorithm.,1
+What is an antonym for 'scarce'?,0
+"Diagnose and fix a TensorRT ONNX export mismatch altering LayerNorm epsilon precision across layers, including edge cases and verification steps.",1
+"Evaluate deterministic simulation testing (FoundationDB style) vs chaos engineering fault injection in production, detailing concrete trade-offs, edge cases, and production recommendations.",1
+"Design a data lakehouse compaction coordinator optimizing Parquet file sizes and Z-order clustering and explain the failure modes, bottlenecks, and race conditions.",1
+Translate 'It is very sunny outside.' into French.,0
+Write a polite short email to request access to the shared Google Drive folder.,0
+"Design a multi-cloud secrets rotation and zero-trust mTLS service mesh and explain the failure modes, bottlenecks, and race conditions.",1
+"Translate 'Two coffees to go, please.' into French.",0
+"Design a distributed job scheduler supporting cron triggers, retries, and exactly-once leases and explain the failure modes, bottlenecks, and race conditions.",1
+How many days are in a leap year?,0
+Fix the grammar: the data shows that errors has increased.,0
+"Diagnose and fix a tarjan strongly connected components pass overflowing stack and mislabeling cross-edges, including edge cases and verification steps.",1
+"Design a distributed file system metadata master avoiding split-brain during failover and explain the failure modes, bottlenecks, and race conditions.",1
+Prove the FLP impossibility theorem intuition and why asynchronous deterministic consensus cannot guarantee termination.,1
+"Optimize a Python dynamic programming edit-distance aligner from O(NM) space to O(min(N,M)) with Hirschberg's trick, explaining execution plans and complexity trade-offs.",1
+Fix the grammar: she speaks English more clearer than before.,0
+Summarize this in one sentence: Decluttering one drawer at a time makes organizing a home feel manageable instead of overwhelming.,0
+"Replace recursive Python DFS over large ASTs with an iterative stack and memoized structural hashing, explaining execution plans and complexity trade-offs.",1
+Write a polite short email to ask a hotel about early check-in availability.,0
+"Diagnose why a PostgreSQL composite B-tree index is ignored on range-plus-equality predicates and fix selectivity, explaining execution plans and complexity trade-offs.",1
+How many centimeters are in one meter?,0
+Summarize this in one sentence: Boiling water and letting it cool slightly before brewing green tea prevents bitterness.,0
+Summarize this in one sentence: Mindful breathing for two minutes can calm nerves before a presentation or job interview.,0
+"Design a global DNS anycast failover controller with health probes and BGP routing and explain the failure modes, bottlenecks, and race conditions.",1
+"Design a distributed lock manager with fencing tokens to handle GC pauses safely and explain the failure modes, bottlenecks, and race conditions.",1
+"Design a live leaderboard service for 10 million concurrent players with shard aggregation and explain the failure modes, bottlenecks, and race conditions.",1
+"Optimize high-frequency asyncio HTTP fan-out using connection pooling, semaphores, and uvloop, explaining execution plans and complexity trade-offs.",1
+Translate 'Is this seat taken?' into Italian.,0
+"Diagnose and fix a gRPC streaming server hitting head-of-line blocking under HTTP/2 flow control limits, including edge cases and verification steps.",1
+How many players are on a standard soccer team on the field?,0
+Define antibiotic in simple terms.,0
+"Translate 'I am sorry, I do not understand.' into Portuguese.",0
+"Diagnose and fix a distributed saga compensation handler double-refunding on non-idempotent retries, including edge cases and verification steps.",1
+What does CSS stand for?,0
+Write a friendly short email to follow up after a networking coffee chat.,0
+"Diagnose and fix a parallel merge sort degrading below sequential speed from false sharing across CPU cache lines, including edge cases and verification steps.",1
+"Design a metrics time-series database with gorilla compression and downsampling and explain the failure modes, bottlenecks, and race conditions.",1
+"Evaluate LoRA/QLoRA fine-tuning vs RAG with hybrid reranking vs prompt engineering for enterprise domain adaptation, detailing concrete trade-offs, edge cases, and production recommendations.",1
+Summarize this in one sentence: Stretching your neck and shoulders every hour helps counteract stiffness from sitting at a desk.,0
+"Diagnose and fix a bloom filter resizing strategy causing false negatives when hash seeds rotate, including edge cases and verification steps.",1
+Derive the optimal Bloom filter bit-array size and number of hash functions for a target false-positive rate.,1
+Define greenhouse effect in simple terms.,0
+Write a clear short email to let clients know our office will be closed on Monday.,0
+"Diagnose and fix an A* pathfinder with an inconsistent heuristic expanding exponential duplicate nodes, including edge cases and verification steps.",1
+Summarize this in one sentence: Glass jars can be washed and reused for pantry storage instead of buying single-use plastic containers.,0
+Prove that amortized cost of dynamic array doubling is O(1) using both accounting and potential methods.,1
+"Compare single-tenant dedicated Kubernetes namespaces vs shared multi-tenant control planes under noisy-neighbor isolation, detailing concrete trade-offs, edge cases, and production recommendations.",1
+"Compare token bucket vs leaky bucket vs sliding-window log rate limiting in distributed edge proxies, detailing concrete trade-offs, edge cases, and production recommendations.",1
+"Evaluate zero-copy DMA / DPDK user-space networking vs kernel TCP stack for ultra-low-latency trading gateways, detailing concrete trade-offs, edge cases, and production recommendations.",1
+"Compare OAuth2 Authorization Code + PKCE vs mTLS client certificates vs API keys for zero-trust B2B APIs, detailing concrete trade-offs, edge cases, and production recommendations.",1
+"Design a telemetry ingestion broker resilient to noisy neighbors and burst traffic and explain the failure modes, bottlenecks, and race conditions.",1
+"Eliminate redundant disk I/O in a SQLite embedded analytics engine using PRAGMA journal_mode=WAL and covering indexes, explaining execution plans and complexity trade-offs.",1
+"Redesign a heavily partitioned ClickHouse or BigQuery fact table to minimize bytes scanned and partition pruning, explaining execution plans and complexity trade-offs.",1
+Translate 'I am learning to speak your language.' into German.,0
+What planet is closest to the Sun?,0
+Translate 'Where is the nearest train station?' into French.,0
+Define metadata in simple terms.,0
+Fix the grammar: could you please advise me on what to does next?,0
+"Summarize this in one sentence: Public libraries offer free access not just to books, but also to audiobooks, job workshops, and quiet study rooms.",0
+"Evaluate HNSW vs IVF-PQ vs DiskANN vector indexes for 100M 768-dim embeddings under strict RAM and recall budgets, detailing concrete trade-offs, edge cases, and production recommendations.",1
+"Analyze write-through vs write-behind vs cache-aside caching strategies under node crashes and stale-read SLAs, detailing concrete trade-offs, edge cases, and production recommendations.",1
+Write a professional short email to thank an interviewer for their time earlier today.,0
+Fix the grammar: he should of called before arriving late.,0
+How do I format a date as YYYY-MM-DD in Python?,0
+Prove that the Halting Problem is undecidable via diagonalization and explain Rice's theorem.,1
+Derive the exact expected number of probes in linear probing hashing as a function of load factor alpha.,1
+How do I center text in CSS?,0
+"Design a financial double-entry ledger service guaranteeing serializable consistency and explain the failure modes, bottlenecks, and race conditions.",1
+"Optimize a PostgreSQL query joining 500M-row order_events and user_sessions with window functions and keyset pagination, explaining execution plans and complexity trade-offs.",1
+Write a respectful short email to ask a professor for a one-day extension on an assignment.,0
+"Diagnose and fix TCP ephemeral port exhaustion in a high-rate Python httpx microservice, explaining execution plans and complexity trade-offs.",1
+"Diagnose why a PostgreSQL index-only scan still performs excessive heap fetches due to visibility map churn, explaining execution plans and complexity trade-offs.",1
+Define collateral in simple terms.,0
+Derive the Bellman optimality equation for discounted MDPs and prove contraction in sup-norm.,1
+Define bandwidth in simple terms.,0
+Prove that an AVL tree of height h has at least Fibonacci(h+2) - 1 nodes and hence O(log n) height.,1
+Derive the Metropolis-Hastings acceptance ratio from detailed balance conditions.,1
+"Eliminate serialization overhead in a FastAPI endpoint returning 50k nested records via orjson and streaming, explaining execution plans and complexity trade-offs.",1
+Summarize this in one sentence: Local farmers markets connect shoppers directly with regional growers and provide seasonal produce at peak freshness.,0
+"Diagnose and fix a topological Kahn scheduler starving low-indegree tasks under weighted critical paths, including edge cases and verification steps.",1
+"Diagnose and fix a suffix automaton construction failing on online character appends with incorrect suffix links, including edge cases and verification steps.",1
+Define latency in simple terms.,0
+Summarize this in one sentence: Replacing air filters every few months keeps home HVAC systems running efficiently and improves indoor air.,0
+"Summarize this in one sentence: Remote work reduces daily commute stress and gives employees flexible schedules, though teams must communicate intentionally to stay aligned.",0
+Define GDP in simple terms.,0
+"Evaluate WebSockets vs Server-Sent Events (SSE) vs HTTP/3 WebTransport for bidirectional vs streaming AI tokens, detailing concrete trade-offs, edge cases, and production recommendations.",1
+"Design a distributed counter service reconciling eventual consistency across edge PoPs and explain the failure modes, bottlenecks, and race conditions.",1
+"Analyze S3-backed stateless Kafka (diskless topics) vs local NVMe broker replication on cloud cost and tail latency, detailing concrete trade-offs, edge cases, and production recommendations.",1
+"Translate 'Good morning, how are you?' into Spanish.",0
+"Optimize a Python k-nearest-neighbor batch matcher using Faiss IVF-PQ vs exact blocked BLAS SGEMM, explaining execution plans and complexity trade-offs.",1
+Summarize this in one sentence: Keeping receipts organized in monthly folders simplifies tax filing and warranty claims.,0
+Write a casual short email to ask a teammate for the latest slide deck link.,0
+Fix the grammar: the meeting was pushed back untill next tuesday.,0
+Define alliteration in simple terms.,0
+"Design a multi-region content moderation pipeline with human-in-the-loop escalation and explain the failure modes, bottlenecks, and race conditions.",1
+Fix the grammar: dont forget to bring you're umbrella today.,0
+"Diagnose and fix a JWT RS256 key-rotation validator vulnerable to algorithm confusion attacks, including edge cases and verification steps.",1
+Who wrote Pride and Prejudice?,0
+Fix the grammar: he is taller than me am.,0
+Summarize this in one sentence: Gratitude journaling before sleep has been linked to higher optimism and lower perceived stress.,0
+"Summarize this in one sentence: Meal prepping on Sundays saves weekday cooking time, lowers grocery bills, and reduces impulsive takeout orders.",0
+What does HTTP 404 mean?,0
+Write a concise short email to send a short out-of-office auto-reply message.,0
+What does SPF on sunscreen stand for?,0
+Define pixel in simple terms.,0
+Summarize this in one sentence: Automated linters catch formatting issues and unused imports before code review even begins.,0
+"Analyze Terraform state locking and drift remediation vs GitOps reconciliation controllers (ArgoCD/Flux) at enterprise scale, detailing concrete trade-offs, edge cases, and production recommendations.",1
+"Optimize a recursive SQL bill-of-materials cost rollup handling diamond DAG paths without double counting, explaining execution plans and complexity trade-offs.",1
+"Speed up a slow JSONB nested containment query in PostgreSQL using expression indexes and jsonb_path_ops, explaining execution plans and complexity trade-offs.",1
+"Diagnose and fix a regex NFA-to-DFA engine suffering catastrophic backtracking on nested quantifiers, including edge cases and verification steps.",1
+"Optimize a Python async Redis consumer group worker using XREADGROUP pipelining and batch XACK, explaining execution plans and complexity trade-offs.",1
+"Optimize a multi-stage SQL funnel conversion query using bitmask aggregation instead of self-joins, explaining execution plans and complexity trade-offs.",1
+"Vectorize a nested Python Monte Carlo option pricing loop using NumPy stride tricks and Numba JIT, explaining execution plans and complexity trade-offs.",1
+"Analyze Linux epoll/io_uring event-driven I/O vs thread-per-connection blocking I/O under C100K workloads, detailing concrete trade-offs, edge cases, and production recommendations.",1
+Prove the convergence rate of gradient descent for L-smooth convex functions with step size 1/L.,1
+What is the chemical symbol for gold?,0
+"Design a zero-downtime PostgreSQL online table migration adding a NOT NULL constraint and index on 200M rows, explaining execution plans and complexity trade-offs.",1
+Write a warm short email to thank a client for sending feedback on our proposal.,0
+Derive the Bayes-optimal classifier under asymmetric misclassification cost matrices.,1
+"Design an audit-log immutable storage system with cryptographic hash chaining and explain the failure modes, bottlenecks, and race conditions.",1
+Define algorithm in simple terms.,0
+"Design a clinical trial data capture platform enforcing HIPAA audit trails and row-level security and explain the failure modes, bottlenecks, and race conditions.",1
+"Evaluate adaptive concurrency limits (Little's Law / Vegas) vs static thread-pool caps against cascading retries, detailing concrete trade-offs, edge cases, and production recommendations.",1
+Translate 'I love listening to music.' into French.,0
+Write a warm short email to wish a coworker happy retirement from the team.,0
+Define ecosystem in simple terms.,0
+Translate 'Nice to meet you.' into Korean.,0
+Define protagonist in simple terms.,0
+Define API in simple terms.,0
+"Evaluate Prometheus pull-based scraping vs OpenTelemetry OTLP push pipelines in ephemeral serverless environments, detailing concrete trade-offs, edge cases, and production recommendations.",1
+Summarize this in one sentence: Reading fiction before bed can lower heart rate and ease mental tension compared to scrolling on a bright phone screen.,0
+Fix the grammar: i am looking forward to meet you soon.,0
+Define friction in simple terms.,0
+Write a clear short email to confirm our restaurant reservation for four people.,0
+"Diagnose and fix a WebRTC ICE negotiation state machine stalling behind symmetric NATs, including edge cases and verification steps.",1
+Define cloud computing in simple terms.,0
+How long should you steep black tea?,0
+Define genetics in simple terms.,0
+Write a formal short email to request a copy of my signed lease agreement.,0
+Translate 'Good night and sleep well.' into German.,0
+Write a professional short email to ask a vendor for an updated price quote.,0
+"Diagnose and fix a suffix array SA-IS construction failing sentinel tie-breaking on equal substrings, including edge cases and verification steps.",1
+"Optimize chunked Parquet reading and predicate pushdown in Python PyArrow for selective column scans, explaining execution plans and complexity trade-offs.",1
+Derive the gradient of the softmax cross-entropy loss with respect to logits and show numerical stability.,1
+"Design a CI/CD build artifact cache with content-addressed storage and remote execution and explain the failure modes, bottlenecks, and race conditions.",1
+"Optimize a temporal interval overlap SQL join using PostgreSQL GiST exclusion indexes and range types, explaining execution plans and complexity trade-offs.",1
+"Diagnose and fix a Trie-based Aho-Corasick matcher missing overlapping multi-pattern matches on failure links, including edge cases and verification steps.",1
+Prove that greedy activity selection yields a globally optimal schedule via exchange argument.,1
+"Summarize this in one sentence: Pollinators such as bees and butterflies play a vital role in growing fruits, vegetables, and flowering plants.",0
+Which animal is known as the fastest land mammal?,0
+Define solar eclipse in simple terms.,0
+Summarize this in one sentence: JSON is a lightweight text format for exchanging structured key-value data between web services.,0
+"Diagnose and fix an asyncio Python WebSocket server leaking tasks and file descriptors on half-open disconnects, including edge cases and verification steps.",1
+"Reduce Python memory footprint by 80% in an in-memory graph processor using __slots__, array, and CSR matrices, explaining execution plans and complexity trade-offs.",1
+How do you convert Celsius to Fahrenheit?,0
+Prove that union-find with union-by-rank and path compression runs in O(m alpha(n)) amortized time intuition.,1
+Define recursion in simple terms.,0
+Fix the grammar: each of the laptops need a new charger.,0
+Fix the grammar: we should try and finish this before noon.,0
+Translate 'Where can I buy a SIM card?' into Spanish.,0
+Summarize this in one sentence: Using descriptive variable names makes code much easier for teammates to read six months later.,0
+"Design a video streaming transcoding and adaptive bitrate CDN origin architecture and explain the failure modes, bottlenecks, and race conditions.",1
+"Analyze GraphQL federation N+1 dataloader batching vs BFF REST aggregation for complex mobile screens, detailing concrete trade-offs, edge cases, and production recommendations.",1
+"Translate 'The food was delicious, thank you.' into Italian.",0
+"Summarize this in one sentence: Urban trees shade city streets, lower summer cooling bills, and help absorb stormwater runoff during heavy rain.",0
+Derive the KL divergence between two multivariate Gaussian distributions in closed form.,1
+"Diagnose and fix an HTTP/2 HPACK header decoder desynchronizing dynamic tables on dropped streams, including edge cases and verification steps.",1
+"Compare hardware security modules (HSM) vs TEE confidential VMs (SEV-SNP/TDX) for protecting inference weights and keys, detailing concrete trade-offs, edge cases, and production recommendations.",1
+"Diagnose and fix a PyTorch custom autograd backward pass producing silent gradient vanishing from in-place ops, including edge cases and verification steps.",1
+"Design a real-time fraud detection pipeline combining stream joins and low-latency ML scoring and explain the failure modes, bottlenecks, and race conditions.",1
+"Refactor a correlated SQL subquery calculating per-tenant percentile latencies into lateral joins or window frames, explaining execution plans and complexity trade-offs.",1
+Fix the grammar: she gave the book to John and I.,0
+Derive the Expectation-Maximization (EM) update equations for a Gaussian Mixture Model using Jensen's inequality.,1
+"Diagnose and fix a Go channel fan-in multiplexer leaking goroutines when context cancellation races with send, including edge cases and verification steps.",1
+"Design a multi-tenant webhook delivery platform with exponential backoff and circuit breakers and explain the failure modes, bottlenecks, and race conditions.",1
+Fix the grammar: me and Sarah is going to grab lunch.,0
+Fix the grammar: we was hoping you could helps us out.,0
+Prove that every tree on n vertices has exactly n - 1 edges and unique simple paths between vertices.,1
+Summarize this in one sentence: LED bulbs use a fraction of the electricity of incandescent bulbs and last many years longer.,0
+"Optimize a Python transformer attention KV-cache memory layout for batched variable-length decoding, explaining execution plans and complexity trade-offs.",1
+Prove that Byzantine fault tolerance requires at least 3f + 1 replicas to tolerate f arbitrary faults.,1
+Define gravity in simple terms.,0
+Prove the correctness of Peterson's mutual exclusion algorithm and explain why it breaks under modern store-buffer reordering.,1
+Write a professional short email to follow up on an invoice that was due last week.,0
+Write a warm short email to thank someone for referring me to a job opening.,0
+Define vaccine in simple terms.,0
+Write a concise short email to decline a meeting invitation due to a scheduling conflict.,0
+Define DNS in simple terms.,0
+Translate 'My phone battery is dead.' into French.,0
+Write a polite short email to request a refund for a duplicate subscription charge.,0
+Fix the grammar: there's two apples left in the fridge.,0
+Prove Fermat's Little Theorem and show how RSA decryption recovers plaintext via Euler's totient theorem.,1
+Define haiku in simple terms.,0
+"Design a dynamic pricing engine combining streaming demand signals and inventory locks and explain the failure modes, bottlenecks, and race conditions.",1
+What is the difference between 'affect' and 'effect'?,0
+Translate 'Thank you for your patience.' into Portuguese.,0
+How often should you water a succulent plant?,0
+Fix the grammar: please let me know if your available tomorrow.,0
+"Diagnose and fix a Python multiprocessing worker pool hanging intermittently due to pipe buffer saturation, including edge cases and verification steps.",1
+Write a appreciative short email to thank a guest speaker for joining our webinar.,0
+Summarize this in one sentence: Dark mode reduces screen glare in dimly lit rooms and can save battery on OLED displays.,0
+Translate 'Happy birthday and best wishes!' into Spanish.,0
+Define encryption in simple terms.,0
+Fix the grammar: their going to bring there dog over here.,0
+"Diagnose and fix a Dijkstra shortest-path solver returning wrong distances when negative-edge heuristics slip in, including edge cases and verification steps.",1
+Prove that reservoir sampling selects k items uniformly at random from a stream of unknown length.,1
+Prove Cauchy-Schwarz inequality in inner product spaces and apply it to cosine similarity bounds.,1
+Define HTTP in simple terms.,0
+Write a polite short email to request a reference letter from a former supervisor.,0
+Define vitamin D in simple terms.,0
+Summarize this in one sentence: Indexes on frequently queried database columns speed up lookups at the cost of a little extra write overhead.,0
+Translate 'Do you speak English?' into Spanish.,0
+"Diagnose and fix a sliding window monotonic deque algorithm dropping boundary maxima under duplicate keys, including edge cases and verification steps.",1
+"Diagnose and fix a Redis cluster slot migration returning transient ASK redirections during pipeline batches, including edge cases and verification steps.",1
+Write a short short email to decline a sales cold email politely.,0
+"Evaluate PostgreSQL logical replication vs Debezium CDC outbox pattern for reliable dual-write elimination, detailing concrete trade-offs, edge cases, and production recommendations.",1
+Write a grateful short email to thank a mentor for reviewing my resume.,0
+"Diagnose and fix a rolling hash Rabin-Karp matcher suffering collision bursts without double hashing, including edge cases and verification steps.",1
+Fix the grammar: i seen that show three times already.,0
+"Evaluate speculative execution and semantic caching vs cascade routing for lowering LLM serving tail latency, detailing concrete trade-offs, edge cases, and production recommendations.",1
+"Compare synchronous request-reply RPC chains vs asynchronous event-driven choreography on blast radius and observability, detailing concrete trade-offs, edge cases, and production recommendations.",1
+"Compare optimistic concurrency control vs pessimistic row locking under high vs low contention workloads, detailing concrete trade-offs, edge cases, and production recommendations.",1
+Fix the grammar: the company announced their new dress code.,0
+How do I check if a file exists in Python?,0
+Summarize this in one sentence: Regular tire pressure checks improve vehicle fuel economy and extend tread life.,0
+"Reduce cold-start and per-request latency of a FastAPI ML inference service using ONNX Runtime quantization, explaining execution plans and complexity trade-offs.",1
+Summarize this in one sentence: Houseplants like pothos and snake plants tolerate low indoor light and need minimal watering.,0
+Fix the grammar: there is many reasons why this happened.,0
+Prove that deterministic finite automata and regular expressions recognize the exact same class of languages.,1
+Summarize this in one sentence: Turning off non-essential phone notifications helps preserve deep focus during work blocks.,0
+"Evaluate B-tree vs LSM-tree storage engines across write amplification, space amplification, and point vs range read latency, detailing concrete trade-offs, edge cases, and production recommendations.",1
+"Optimize sparse cosine similarity batch matrix multiplication in Python without blowing up RAM, explaining execution plans and complexity trade-offs.",1
+Fix the grammar: him and me was waiting for the bus.,0
+Fix the grammar: can I borrow your pen for a minutes?,0
+How do I remove a coffee stain from a cotton shirt?,0
+Derive the Huffman coding optimality proof using sibling-swap induction.,1
+Define compound interest in simple terms.,0
+"Design a high-concurrency auction house backend guaranteeing atomic bid increments and explain the failure modes, bottlenecks, and race conditions.",1
+Translate 'Thank you very much for your help.' into German.,0
+"Design a real-time collaborative document editor using CRDTs vs Operational Transformation and explain the failure modes, bottlenecks, and race conditions.",1
+"Optimize a Python pandas ETL job processing 20GB CSVs by replacing row-wise apply with Polars or vectorized NumPy, explaining execution plans and complexity trade-offs.",1
+How do I take a screenshot on Windows?,0
+"Compare symmetric AES-GCM envelope encryption with KMS vs client-side field-level deterministic encryption for searchable PII, detailing concrete trade-offs, edge cases, and production recommendations.",1
+Summarize this in one sentence: Community gardens transform vacant city lots into shared green spaces for growing fresh produce.,0
+Define evaporation in simple terms.,0
+What is the difference between baking soda and baking powder?,0
+Derive the Singular Value Decomposition (SVD) best rank-k approximation proof (Eckart-Young-Mirsky theorem).,1
+What does Ctrl+Z do in most editors?,0
+Fix the grammar: who did you give the spare ticket to?,0
+"Optimize a Python event-sourcing replay job processing 100M events using snapshotting and batch projections, explaining execution plans and complexity trade-offs.",1
+"Diagnose and fix a Bellman-Ford arbitrage detector misidentifying reachable negative cycles, including edge cases and verification steps.",1
+"Design a multi-tenant SaaS database isolation strategy comparing shared schema vs per-tenant DB and explain the failure modes, bottlenecks, and race conditions.",1
+Summarize this in one sentence: Backing up important photos to both an external drive and encrypted cloud storage protects against hardware failure.,0
+"Optimize a PostgreSQL multi-tenant RLS policy that prevents index usage on tenant_id filters, explaining execution plans and complexity trade-offs.",1
+"Diagnose and fix a FastAPI background task pool exhausting database connections under burst traffic, including edge cases and verification steps.",1
+"Evaluate schema-on-write Protobuf registries vs schema-on-read JSON lakes for cross-org data contracts, detailing concrete trade-offs, edge cases, and production recommendations.",1
+Fix the grammar: the recipe calls for two cup of flour.,0
+Prove the Min-Cut Max-Flow theorem using residual graphs and augmenting paths.,1
+What is the freezing point of water in Fahrenheit?,0
+"Optimize a multi-criteria geographic radius SQL query using PostGIS spatial GIST indexes and bounding boxes, explaining execution plans and complexity trade-offs.",1
+"Compare hierarchical role-based access control (RBAC) vs relationship-based access control (ReBAC / Zanzibar) for Google-Drive-style sharing, detailing concrete trade-offs, edge cases, and production recommendations.",1
+How many ounces are in a pound?,0
+Translate 'Good luck on your exam!' into Spanish.,0
+"Design a feature flag evaluation platform with sub-millisecond edge propagation and explain the failure modes, bottlenecks, and race conditions.",1
+"Design a real-time anomaly alerting engine preventing alert storms via topological grouping and explain the failure modes, bottlenecks, and race conditions.",1
+Define mitochondria in simple terms.,0
+"Design a real-time stock portfolio risk engine recalculating VaR on streaming ticks and explain the failure modes, bottlenecks, and race conditions.",1
+What is a synonym for 'concise'?,0
+"Rewrite an N+1 SQLAlchemy ORM batch importer into a vectorized PostgreSQL COPY and UPSERT pipeline, explaining execution plans and complexity trade-offs.",1
+Summarize this in one sentence: Keeping emergency savings in a liquid high-yield account provides a buffer against unexpected car or medical bills.,0
+Define osmosis in simple terms.,0
+"Design a cloud object storage metadata service separating hot index nodes from cold blobs and explain the failure modes, bottlenecks, and race conditions.",1
+Write a professional short email to ask accounting when expense reimbursements are processed.,0
+Translate 'See you soon!' into French.,0
+"Compare Kafka pull-based partitioned log vs RabbitMQ push-based smart broker for event-driven microservices, detailing concrete trade-offs, edge cases, and production recommendations.",1
+"Fix a MySQL InnoDB gap-lock deadlock caused by concurrent range updates on non-unique secondary indexes, explaining execution plans and complexity trade-offs.",1
+Derive the Fisher information matrix and Cramér-Rao lower bound for unbiased estimators.,1
+"Rewrite a slow SQL deduplication query using ROW_NUMBER vs DISTINCT ON and analyze query plans, explaining execution plans and complexity trade-offs.",1
+"Diagnose and fix a Raft log replication loop failing to commit entries from previous terms safely, including edge cases and verification steps.",1
+Define dividend in simple terms.,0
+"Optimize a Python multiprocessing shared-memory pipeline using multiprocessing.shared_memory zero-copy slices, explaining execution plans and complexity trade-offs.",1
+Define bibliography in simple terms.,0
+Prove that 3-SAT is NP-complete or reduce 3-SAT to Independent Set with full correctness proof.,1
+"Analyze Apache Iceberg vs Delta Lake table formats for ACID transactions, time travel, and schema evolution on S3, detailing concrete trade-offs, edge cases, and production recommendations.",1
+Translate 'See you tomorrow afternoon.' into Spanish.,0
+"Design an edge compute routing layer selecting nearest healthy origin via latency telemetry and explain the failure modes, bottlenecks, and race conditions.",1
+Translate 'Can we sit near the window?' into Italian.,0
+"Diagnose and fix a lock-free MPMC ring buffer experiencing subtle ABA memory corruption under high contention, including edge cases and verification steps.",1
+"Design a hybrid semantic and BM25 document retrieval architecture with reciprocal rank fusion and explain the failure modes, bottlenecks, and race conditions.",1
+Write a polite short email to ask a coworker to cover my afternoon shift.,0
+Prove why lock-free linearizability is composable whereas serializability is not.,1
+Fix the grammar: you was right about the traffic.,0
+"Fix the grammar: between you and I, this movie is boring.",0
+"Design a distributed machine learning parameter server with gradient compression and explain the failure modes, bottlenecks, and race conditions.",1
+"Analyze zero-downtime dual-read/dual-write database migrations across heterogeneous engines (MySQL to PostgreSQL), detailing concrete trade-offs, edge cases, and production recommendations.",1
+"Design an IoT fleet OTA firmware rollout controller with canary rings and automatic rollback and explain the failure modes, bottlenecks, and race conditions.",1
+"Diagnose and fix a k-d tree nearest-neighbor search pruning valid hyperspheres along splitting planes, including edge cases and verification steps.",1
+Translate 'I am vegetarian.' into German.,0
+"Fix the grammar: my brother, along with his friends, are visiting.",0
+"Design a distributed tracing collector handling tail-based sampling at high ingestion rates and explain the failure modes, bottlenecks, and race conditions.",1
+Translate 'Welcome to our home!' into Portuguese.,0
+"Diagnose and fix a multi-threaded thread pool hitting priority inversion and starvation under nested futures, including edge cases and verification steps.",1
+Write a courteous short email to apologize to a neighbor for noise during a move.,0
+"Analyze memory safety, FFI overhead, and async ergonomics when migrating hot Python proxy paths to Rust vs Cython, detailing concrete trade-offs, edge cases, and production recommendations.",1
+"Evaluate Redis Cluster hash-slot sharding vs Dynamo-style consistent hashing with hinted handoff and read repair, detailing concrete trade-offs, edge cases, and production recommendations.",1
+Translate 'Turn left at the next corner.' into Portuguese.,0
+"Refactor a quadratic O(N^2) Python entity-resolution script into locality-sensitive hashing (MinHash LSH), explaining execution plans and complexity trade-offs.",1
+"Design a distributed transaction coordinator comparing Two-Phase Commit vs Saga orchestration and explain the failure modes, bottlenecks, and race conditions.",1
+Write a polite short email to ask a gym to pause my membership for one month.,0
+"Evaluate two-phase commit (2PC) vs Saga choreography vs Saga orchestration for cross-service order fulfillment, detailing concrete trade-offs, edge cases, and production recommendations.",1
+Write a polite short email to let a recruiter know I accept the interview time.,0
+Derive the Chernoff bound for sums of independent Bernoulli random variables and apply it to load balancing.,1
+Translate 'What time does the museum open?' into French.,0
+"Fix the grammar: irregardless of the rain, we went hiking.",0
+Write a polite short email to ask my manager for Friday off for a dentist appointment.,0
+"Design a collaborative whiteboard backend synchronizing vector strokes over WebSockets and explain the failure modes, bottlenecks, and race conditions.",1
+"Design a stock order matching engine minimizing tail latency and preserving strict FIFO fairness and explain the failure modes, bottlenecks, and race conditions.",1
+"Analyze SQLite over Litestream vs managed PostgreSQL for read-heavy edge applications with single-writer constraints, detailing concrete trade-offs, edge cases, and production recommendations.",1
+"Optimize a Python time-series anomaly detector using Welford's online variance and rolling deque, explaining execution plans and complexity trade-offs.",1
+Translate 'Where is the restroom?' into Japanese.,0
+"Diagnose and fix a Rust lifetime mismatch in a self-referential parser combinator with zero-copy slices, including edge cases and verification steps.",1
+Define metabolism in simple terms.,0
+"Evaluate quantized INT4/GGUF local SLMs vs frontier cloud MoE models across cost-per-token, privacy, and tail latency, detailing concrete trade-offs, edge cases, and production recommendations.",1
+"Diagnose and fix a priority queue decrease-key operation breaking heap order on stale index maps, including edge cases and verification steps.",1
+Fix the grammar: she did good on her driving test.,0
+Fix the grammar: please return the form back to reception.,0
+Write a clear short email to let a client know we received their signed contract.,0
+"Translate 'Can I have the menu, please?' into Italian.",0
+"Design a cross-datacenter Kafka mirror preserving causal message ordering per partition and explain the failure modes, bottlenecks, and race conditions.",1
+Summarize this in one sentence: Taking brief five-minute breaks between study sessions improves long-term recall compared to marathon cramming.,0
+Translate 'What does this sign mean?' into Spanish.,0
+"How do I print 'Hello, World!' in Python?",0
+What does HTML stand for?,0
+Prove that two-phase commit cannot be non-blocking under coordinator crash and network partition.,1
+"Diagnose and fix a min-cost max-flow SPFA subroutine degrading to exponential time on crafted graphs, including edge cases and verification steps.",1
+"Summarize this in one sentence: Version control systems like Git let developers track file edits, revert mistakes, and collaborate without overwriting work.",0
+"Diagnose and fix a NumPy broadcasting stride bug silently mutating shared memory views, including edge cases and verification steps.",1
+"Design a federated identity SSO broker handling SAML, OIDC, and token revocation and explain the failure modes, bottlenecks, and race conditions.",1
+Prove that P != NP would imply one-way function candidates behave differently from NP-intermediate problems (or explain Baker-Gill-Solovay relativization).,1
+Summarize this in one sentence: Setting a fixed bedtime and wake-up time trains your circadian rhythm and makes mornings feel less groggy.,0
+How do I create a virtual environment in Python?,0
+"Diagnose and fix a quadtree collision detector missing fast-moving bounding boxes between fixed physics ticks, including edge cases and verification steps.",1
+Define firewall in simple terms.,0
+"Fix the grammar: running down the street, the backpack fell off.",0
+Fix the grammar: she is one of those people who loves coffee.,0
+"Diagnose and fix a consistent hashing ring causing uneven key skew when virtual nodes collide, including edge cases and verification steps.",1
+"Compare differential privacy epsilon budgets vs k-anonymity suppression for releasing public healthcare aggregates, detailing concrete trade-offs, edge cases, and production recommendations.",1
+Derive the Newton-Raphson quadratic convergence rate near a simple root using Taylor's theorem.,1
+"Diagnose and fix a C++ LRU cache with intrusive doubly linked list segfaulting during concurrent eviction, including edge cases and verification steps.",1
+Fix the grammar: these kind of mistakes happens often.,0
+Fix the grammar: everyone need to submit their report by friday.,0
+Prove that a planar graph always has at least one vertex of degree at most 5 using Euler's formula.,1
+Derive the variational ELBO objective for VAEs and explain the reparameterization trick.,1
+"Summarize this in one sentence: A clear README file helps new contributors install dependencies, run tests, and understand project structure quickly.",0
+"Improve throughput of an Elasticsearch/OpenSearch bulk indexer by tuning refresh intervals and shard routing, explaining execution plans and complexity trade-offs.",1
+"Design a multi-region active-active URL shortener with global ID generation and explain the failure modes, bottlenecks, and race conditions.",1
+Fix the grammar: its a nice day to take the dog for it's walk.,0
+Define cache in simple terms.,0
+Derive the closed-form solution and asymptotic growth of the recurrence T(n) = 3T(n/2) + n log n.,1
+Summarize this in one sentence: Learning keyboard shortcuts for common tasks can save minutes every hour and reduce repetitive mouse strain.,0
+Prove that Kruskal's minimum spanning tree algorithm is correct using the cut property.,1
+Write a formal short email to notify HR about my updated mailing address.,0
+Translate 'What is today's special?' into Spanish.,0
+What is the shortcut to copy and paste on Windows?,0
+Prove that a bipartite graph has no odd-length cycles using two-coloring and BFS distance parity.,1
+"Eliminate Python regex compilation and backtracking overhead in a multi-gigabyte log parser, explaining execution plans and complexity trade-offs.",1
+Derive the exact time complexity of Strassen's matrix multiplication and analyze numerical stability trade-offs.,1
+"Design a decentralized pub-sub gossip network resilient to churn and Byzantine peers and explain the failure modes, bottlenecks, and race conditions.",1
+Prove that randomized quicksort has O(n log n) expected comparisons via indicator random variables.,1
+"Compare blue-green deployments vs canary progressive delivery with automated SLO error-budget rollbacks, detailing concrete trade-offs, edge cases, and production recommendations.",1
+"Diagnose and fix a segment tree with lazy propagation producing stale range sums after overlapping updates, including edge cases and verification steps.",1
+"Summarize this in one sentence: Solar panel costs have dropped significantly over the past decade, making rooftop installations more affordable for homeowners.",0
+"Design a container registry layer deduplication and garbage collection service and explain the failure modes, bottlenecks, and race conditions.",1
+"Analyze Raft vs Paxos vs Multi-Paxos consensus trade-offs under asymmetric network partitions and leader election storms, detailing concrete trade-offs, edge cases, and production recommendations.",1
+Derive the variance and bias decomposition of ridge regression vs ordinary least squares.,1
+"Tune PostgreSQL work_mem, shared_buffers, and hash-join spill behavior for complex OLAP aggregations, explaining execution plans and complexity trade-offs.",1
+"Summarize this in one sentence: Drinking enough water throughout the day supports digestion, focus, and steady energy levels during afternoon work.",0
+Prove why comparison-based sorting requires Omega(n log n) comparisons using decision trees.,1
+"Design a ride-matching geospatial dispatch engine using quadtrees or S2 cells and explain the failure modes, bottlenecks, and race conditions.",1
+"Refactor a complex SQL pivot report with dynamic columns into efficient conditional aggregation, explaining execution plans and complexity trade-offs.",1
+"Summarize this in one sentence: Cycling short neighborhood trips saves gas, eases parking headaches, and adds light daily exercise.",0
+Write a clear short email to inform a partner about our updated support email.,0
+"Compare continuous profiling (eBPF) vs instrumented OpenTelemetry spans for diagnosing tail-latency CPU contention, detailing concrete trade-offs, edge cases, and production recommendations.",1
+Translate 'I am looking for a pharmacy.' into German.,0
+"Design a real-time multiplayer game state synchronization server with client-side prediction and explain the failure modes, bottlenecks, and race conditions.",1
+Write a polite short email to let my landlord know the kitchen faucet is leaking.,0
+Write a concise short email to share meeting notes and action items with attendees.,0
+"Diagnose and fix a distributed snapshot Chandy-Lamport algorithm dropping in-flight channel markers, including edge cases and verification steps.",1
+Who painted the Mona Lisa?,0
+"Analyze event sourcing + CQRS vs traditional CRUD relational schemas for financial auditability and schema evolution, detailing concrete trade-offs, edge cases, and production recommendations.",1
+Fix the grammar: he laid down on the couch for an hour.,0
+Translate 'Have a wonderful weekend!' into Spanish.,0
+"Diagnose and fix a dynamic programming bitmask TSP solver exceeding memory bounds and missing state transitions, including edge cases and verification steps.",1
+Fix the grammar: we had went to the museum last weekend.,0
+Fix the grammar: she walked quiet into the library.,0
+What is the difference between a fruit and a vegetable?,0
+Summarize this in one sentence: Insulating attic spaces and sealing window drafts are among the cheapest ways to reduce winter heating costs.,0
+Fix the grammar: whom is knocking at the front door?,0
+Summarize this in one sentence: Unit tests verify small functions in isolation so bugs are caught early before code reaches production.,0
+Define JSON in simple terms.,0
+"Diagnose and fix a zero-copy mmap ring buffer crashing with SIGBUS on truncated backing files, including edge cases and verification steps.",1
+Derive the Black-Scholes PDE from geometric Brownian motion and Ito's lemma with hedging argument.,1
+"Optimize a Python sparse linear solver using SciPy CSR preconditions and incomplete LU factorization, explaining execution plans and complexity trade-offs.",1
+Fix the grammar: neither of the students have finished there homework.,0
+Derive the Fourier transform of a Gaussian pulse and verify Heisenberg uncertainty relation for bandwidth-duration.,1
+Define biodiversity in simple terms.,0
+"Design a fault-tolerant distributed key-value store using Raft consensus and WAL compaction and explain the failure modes, bottlenecks, and race conditions.",1
+Fix the grammar: me and him went to store yesterday.,0
+Prove that every bounded monotone sequence of real numbers converges to its supremum or infimum.,1
+"Diagnose and fix a concurrent hash map resizing deadlock when two threads acquire bucket locks in opposite order, including edge cases and verification steps.",1
+Derive the VC dimension of linear half-spaces in R^d and connect it to generalization error bounds.,1
+Write a polite short email to ask a conference organizer about speaker badge pickup.,0
+"Resolve PostgreSQL WAL write amplification caused by random UUIDv4 primary keys by migrating to UUIDv7, explaining execution plans and complexity trade-offs.",1
+Define metaphor in simple terms.,0
+Prove that Dijkstra's algorithm fails with negative edge weights and prove correctness for non-negative weights.,1
+"Summarize this in one sentence: Regular brisk walking for 30 minutes a day improves cardiovascular health, boosts mood, and helps regulate sleep patterns.",0
+"Design a distributed cache invalidation system preventing thundering herd and cache stampedes and explain the failure modes, bottlenecks, and race conditions.",1
+"Fix memory leaks and reference cycles in a long-running Python worker caching NumPy buffers, explaining execution plans and complexity trade-offs.",1
+"Design a vector similarity search service supporting filtered HNSW queries and shard rebalancing and explain the failure modes, bottlenecks, and race conditions.",1
+"Parallelize a CPU-bound Python image preprocessing pipeline across processes without pickle serialization bottlenecks, explaining execution plans and complexity trade-offs.",1
+Define inflation in simple terms.,0
+"Design a serverless function orchestrator supporting cold-start pooling and microVM isolation and explain the failure modes, bottlenecks, and race conditions.",1
+"Eliminate tail-latency spikes in a Redis pipeline mixing large HGETALL payloads with small atomic INCRs, explaining execution plans and complexity trade-offs.",1
+Write a friendly short email to introduce myself to a new teammate joining Monday.,0
+What gas do plants absorb from the air?,0
+Write a helpful short email to let a customer know their support ticket is resolved.,0
+"Diagnose and fix a persistent segment tree leaking nodes when cloning historical versions, including edge cases and verification steps.",1
+What is the boiling point of water at sea level?,0
+Derive the Kalman filter predict and update matrix equations from Bayesian Gaussian conditioning.,1
+"Diagnose and fix a concurrent B+ tree split implementation causing phantom reads during concurrent range scans, including edge cases and verification steps.",1
+"Refactor a recursive SQL CTE traversing a 50M-edge org hierarchy using materialized path or closure tables, explaining execution plans and complexity trade-offs.",1
+"Eliminate deadlock and phantom anomalies in a financial balance transfer SQL transaction under REPEATABLE READ, explaining execution plans and complexity trade-offs.",1
+Fix the grammar: she don't know where the keys is at.,0
+Translate 'Please call me when you arrive.' into German.,0
+"Compare actor model concurrency (Erlang/Akka) vs CSP channels (Go) vs async/await work-stealing executors (Tokio/asyncio), detailing concrete trade-offs, edge cases, and production recommendations.",1
+Translate 'How is the weather there?' into French.,0
+Define photosynthesis in simple terms.,0
+Prove that L1 regularization induces sparsity geometrically and via subdifferential optimality conditions.,1
+Define compiler in simple terms.,0
+"Design a genome sequencing batch workflow orchestrator with spot-instance checkpointing and explain the failure modes, bottlenecks, and race conditions.",1
+"Diagnose and fix a Python GIL-bound producer-consumer pipeline stalling due to unbounded queue backpressure, including edge cases and verification steps.",1
+Summarize this in one sentence: Clear error messages tell users both what went wrong and what step they can take next.,0
+"Diagnose and fix a Merkle tree sync protocol failing to isolate divergent subtrees on uneven leaf counts, including edge cases and verification steps.",1
+Derive the Johnson-Lindenstrauss lemma intuition for random projections preserving pairwise Euclidean distances.,1
+"Optimize a slow DuckDB vs PostgreSQL cross-table analytical join over partitioned Parquet files, explaining execution plans and complexity trade-offs.",1
+"Design a cloud API gateway supporting canary traffic splitting, JWT validation, and WAF rules and explain the failure modes, bottlenecks, and race conditions.",1
+Write a upbeat short email to remind my team to fill out the quarterly survey.,0
+"Diagnose and fix a union-find structure with path compression failing rollback in an offline dynamic connectivity solver, including edge cases and verification steps.",1
+Derive the KKT optimality conditions for support vector machines and prove strong duality.,1
+Fix the grammar: less people attended the meeting then expected.,0
+Prove the Master Theorem case 2 with log factors and illustrate with an explicit boundary example.,1
+How many teeth does an adult human normally have?,0
+"Summarize this in one sentence: HTTP status codes tell clients whether a request succeeded, redirected, or encountered an error.",0
+"Compare strict linearizability vs sequential consistency vs causal consistency with concrete client anomaly examples, detailing concrete trade-offs, edge cases, and production recommendations.",1
+Translate 'Take care and stay safe.' into German.,0
+Prove the CAP theorem impossibility result for linearizable reads/writes under arbitrary network partitions.,1
+Define amortization in simple terms.,0
+Define escrow in simple terms.,0
+Prove Arrow's impossibility theorem conditions and why ranked-choice voting violates independence of irrelevant alternatives.,1
+"Design a scalable notification delivery engine across push, email, and SMS with priority queues and explain the failure modes, bottlenecks, and race conditions.",1
+Derive the Laplace transform solution to a damped driven second-order linear ODE at resonance.,1
+"Evaluate Apache Flink stateful stream processing vs Spark Structured Streaming micro-batches for sub-second fraud rules, detailing concrete trade-offs, edge cases, and production recommendations.",1
+Derive the stationary distribution of an irreducible finite-state Markov chain and prove ergodicity conditions.,1
+"Analyze Kubernetes HPA + KEDA autoscaling vs serverless functions for spiky ML inference workloads with cold starts, detailing concrete trade-offs, edge cases, and production recommendations.",1
+"Design a chat messaging backend supporting group fan-out, read receipts, and offline sync and explain the failure modes, bottlenecks, and race conditions.",1
+Write a brief short email to confirm delivery details with a courier company.,0
+Write a brief short email to reschedule a 1-on-1 call from Tuesday to Thursday.,0
+"Design a materialization and incremental refresh strategy for expensive PostgreSQL multi-join dashboard views, explaining execution plans and complexity trade-offs.",1
+Fix the grammar: he didn't knew about the schedule change.,0
+"Diagnose and fix a radix tree prefix compression bug splitting shared edge labels incorrectly, including edge cases and verification steps.",1
+"Analyze monolith-first modular architecture vs microservices decomposition across team topology and operational overhead, detailing concrete trade-offs, edge cases, and production recommendations.",1
+What are the primary colors in painting?,0
+How do I reverse a list in Python?,0
+Write a friendly short email to check in with a colleague who is back from vacation.,0
+"Summarize this in one sentence: Active listening means focusing on the speaker without interrupting, then paraphrasing key points to confirm understanding.",0
+Define tectonic plates in simple terms.,0
+"Translate 'Excuse me, how much does this cost?' into Portuguese.",0
+What month comes after August?,0
+"Analyze copy-on-write ZFS/Btrfs snapshots vs LVM thin provisioning for database cloning in staging pipelines, detailing concrete trade-offs, edge cases, and production recommendations.",1
+Translate 'What is your name?' into Japanese.,0
+How do I reset my password?,0
+"Diagnose and fix a binary indexed tree handling 2D range updates with off-by-one coordinate compression bugs, including edge cases and verification steps.",1
+Summarize this in one sentence: Strong unique passwords stored in a password manager prevent one breach from compromising multiple accounts.,0
+What is the square root of 144?,0
+How many sides does a hexagon have?,0
+"Diagnose and fix a skip list implementation corrupting forward pointers during concurrent lock-free inserts, including edge cases and verification steps.",1
+Summarize this in one sentence: Writing a short to-do list the night before helps you start the workday focused on top priorities.,0
+"Compare hardware load balancers (ECMP + Maglev consistent hashing) vs L7 Envoy proxies for sticky gRPC streams, detailing concrete trade-offs, edge cases, and production recommendations.",1
+What is the largest ocean in the world?,0
+"Summarize this in one sentence: Checklists help pilots, surgeons, and engineers avoid skipping routine safety steps under pressure.",0
+"Profile CPU cache misses in a Cython/Python numerical kernel and reorganize AoS to SoA layout, explaining execution plans and complexity trade-offs.",1
+"Diagnose and fix a SIMD vectorized UTF-8 validator mishandling 4-byte surrogate boundary checks, including edge cases and verification steps.",1
+Derive the Lagrange multiplier formulation for Principal Component Analysis maximizing projected variance.,1
+Translate 'Can you write down the address?' into French.,0
+"Design a distributed web crawler with politeness budgets, Bloom filter deduplication, and DNS caching and explain the failure modes, bottlenecks, and race conditions.",1
+Translate 'Please speak a little slower.' into Spanish.,0
+Write a friendly short email to inform a customer that their order has shipped.,0
+How many minutes are in three hours?,0
+"Diagnose and fix a SQLite WAL checkpoint starvation bug caused by long-lived read transactions, including edge cases and verification steps.",1
+"Design a ticket booking system handling flash-sale contention without overselling seats and explain the failure modes, bottlenecks, and race conditions.",1
+"Analyze WebAssembly (Wasm) sandboxed plugins vs OS containers vs Firecracker microVMs for untrusted user code execution, detailing concrete trade-offs, edge cases, and production recommendations.",1
+"Translate 'Water without ice, please.' into Spanish.",0
+Write a professional short email to apologize for replying two days late to an email.,0
+"Design a social feed fan-out architecture balancing push for normal users and pull for celebrities and explain the failure modes, bottlenecks, and race conditions.",1
+"Translate 'One ticket to the city center, please.' into Spanish.",0
+How do you spell 'accommodation'?,0
+"Diagnose and fix a custom garbage collector missing cyclic weak references during incremental mark-sweep, including edge cases and verification steps.",1
+"Design an automated SQL EXPLAIN ANALYZE regression gate comparing buffer hits and cost estimates in CI, explaining execution plans and complexity trade-offs.",1
+Define supply and demand in simple terms.,0
+"Evaluate federated learning vs centralized differential-privacy training across bandwidth, heterogeneity, and poisoning attacks, detailing concrete trade-offs, edge cases, and production recommendations.",1
+Define boolean in simple terms.,0
+Write a cheerful short email to send a quick RSVP for an office holiday party.,0
+What currency is used in Switzerland?,0
+Translate 'I need a taxi to the airport.' into German.,0
+"Diagnose and fix a topological sort implementation deadlocking on cyclic dependency graphs with mixed weights, including edge cases and verification steps.",1
+"Diagnose and fix a coroutine-based rate limiter drifting accuracy due to monotonic vs wall-clock assumptions, including edge cases and verification steps.",1
+Define renewable energy in simple terms.,0
+"Diagnose and fix a custom memory allocator suffering external fragmentation and misaligned SIMD pointers, including edge cases and verification steps.",1
+"Reduce latency of a Python HNSW semantic search service using int8 scalar quantization and memory-mapped vectors, explaining execution plans and complexity trade-offs.",1
+"Analyze Raft log compaction snapshots vs incremental state-machine streaming during lagging follower catch-up, detailing concrete trade-offs, edge cases, and production recommendations.",1
+"Analyze hybrid cloud egress costs, data gravity, and latency SLAs when splitting vector stores from GPU inference, detailing concrete trade-offs, edge cases, and production recommendations.",1
+"Summarize this in one sentence: Using two-factor authentication adds a second verification step beyond a password, blocking most automated credential-stuffing attacks.",0
+"Compare content-addressable Nix builds vs multi-stage Docker Layer caching for reproducible ML container CI, detailing concrete trade-offs, edge cases, and production recommendations.",1
+Write a concise short email to let my team know I will be working remotely tomorrow.,0
+What is the capital city of Canada?,0
+Translate 'I lost my luggage.' into French.,0
+Fix the grammar: the instructions was not very clear.,0
+Write a concise short email to ask IT support to reset my VPN token.,0
+Define deductible in simple terms.,0
+"Diagnose and fix a Knuth-Morris-Pratt failure table miscomputing prefix borders on repeating unicode patterns, including edge cases and verification steps.",1
+"Design a distributed rate limiter using Redis Lua scripts and sliding windows and explain the failure modes, bottlenecks, and race conditions.",1
+Write a warm short email to welcome a new subscriber to our weekly newsletter.,0
+"Diagnose and fix a work-stealing deque suffering memory reordering bugs on weak ARM memory models, including edge cases and verification steps.",1
+Summarize this in one sentence: Carrying a reusable water bottle cuts down on disposable plastic waste during travel and errands.,0
+"Compare active-active multi-region CRDT replication vs single-leader geo-replication for global SaaS consistency, detailing concrete trade-offs, edge cases, and production recommendations.",1
+"Optimize a distributed Spark skew join where one customer key accounts for 40% of total rows, explaining execution plans and complexity trade-offs.",1
+Fix the grammar: they was surprised by the sudden announcement.,0
+How many continents are on Earth?,0
+"Design a scalable email spam classification pipeline with online feedback loops and explain the failure modes, bottlenecks, and race conditions.",1
+"Diagnose and fix a Red-Black tree deletion routine violating black-height invariants on double-black cases, including edge cases and verification steps.",1
+Write a warm short email to send a quick birthday wish to a former coworker.,0
+"Diagnose and fix a network flow Dinic implementation looping infinitely in level-graph BFS without current-arc pruning, including edge cases and verification steps.",1
+Write a warm short email to confirm attendance at a community volunteer event.,0
+"Evaluate PostgreSQL table partitioning (range/hash) vs Citus distributed sharding when scaling past single-node IOPS, detailing concrete trade-offs, edge cases, and production recommendations.",1
+"Design a low-latency ad auction bidding router enforcing strict 50ms end-to-end SLAs and explain the failure modes, bottlenecks, and race conditions.",1
+Translate 'Congratulations on your new job!' into Spanish.,0
+Define open source software in simple terms.,0
+"Compare etcd vs ZooKeeper vs Consul for service discovery, ephemeral watches, and distributed configuration management, detailing concrete trade-offs, edge cases, and production recommendations.",1
+"Design a disaster recovery active-passive database failover workflow with RPO under 5 seconds and explain the failure modes, bottlenecks, and race conditions.",1
+"Evaluate cross-encoder neural reranking vs bi-encoder dense retrieval latency-accuracy trade-offs in RAG pipelines, detailing concrete trade-offs, edge cases, and production recommendations.",1
+Define democracy in simple terms.,0
+Fix the grammar: the team are playing really good this season.,0
+What instrument has 88 keys?,0
+"Minimize Python tokenizer and batch padding overhead using length-bucketing dynamic batching, explaining execution plans and complexity trade-offs.",1
+Translate 'Could you take a photo of us?' into French.,0
+"Optimize a slow SQL full-text search combining GIN trigram indexes with ranked relevance scoring, explaining execution plans and complexity trade-offs.",1
+"Analyze tail-latency amplification (fan-out problem) and hedged requests vs tied requests in large-scale RPC trees, detailing concrete trade-offs, edge cases, and production recommendations.",1
+"Translate 'I would like a cup of coffee, please.' into Italian.",0
+"Analyze HTTP/3 QUIC 0-RTT connection migration vs TLS 1.3 over TCP for lossy mobile cellular networks, detailing concrete trade-offs, edge cases, and production recommendations.",1
+Fix the grammar: the cat licked it's paws after eating.,0
+Derive the scaled dot-product attention gradient and explain why dividing by sqrt(d_k) stabilizes variance.,1
+Translate 'Can you help me find this street?' into Spanish.,0
+Translate 'I would like to pay by card.' into Italian.,0
+Write a polite short email to ask a bookstore if they carry a specific title.,0
+"Fix the grammar: the package arrived safely, however it was late.",0
+Fix the grammar: i could care less about the rumor.,0
+"Optimize a PyTorch DataLoader bottleneck starving GPU utilization via pinned memory, prefetching, and memmap, explaining execution plans and complexity trade-offs.",1
+Write a casual short email to remind a friend about our dinner plans tonight.,0
+"Compare column-oriented OLAP engines (ClickHouse/DuckDB) vs row-oriented OLTP databases for real-time dashboards, detailing concrete trade-offs, edge cases, and production recommendations.",1
+Summarize this in one sentence: Composting kitchen scraps diverts organic waste from landfills and turns it into nutrient-rich soil for home gardens.,0
+Summarize this in one sentence: Audio books make long commutes or household chores a convenient time to enjoy new stories.,0
+Translate 'Thank you for inviting me.' into Italian.,0
+What is the capital of Japan?,0
+How do I sort a list alphabetically in Python?,0
+Fix the grammar: they has been living here for five years.,0
+Summarize this in one sentence: Caching frequently requested web pages in memory speeds up load times and lowers strain on backend servers.,0

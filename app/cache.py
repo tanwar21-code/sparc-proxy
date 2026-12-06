@@ -141,6 +141,11 @@ class SemanticCache:
         """Return True once the embedding model is loaded."""
         return self._model is not None
 
+    @property
+    def model(self) -> SentenceTransformer | None:
+        """Return the loaded SentenceTransformer instance for shared reuse."""
+        return self._model
+
     def load_model(self) -> None:
         """Load the sentence-transformer model once at application startup."""
         if self._model is None:
@@ -148,12 +153,16 @@ class SemanticCache:
             self._model = SentenceTransformer(self.MODEL_NAME)
             logger.info("Embedding model %s loaded.", self.MODEL_NAME)
 
-    def embed(self, text: str) -> bytes:
-        """Encode text into a normalized 384-d float32 byte vector."""
+    def embed_vector(self, text: str) -> np.ndarray:
+        """Encode text into a normalized 384-d float32 NumPy vector."""
         if self._model is None:
             raise RuntimeError("Embedding model must be loaded at startup.")
         vector = self._model.encode(text, normalize_embeddings=True)
-        return np.asarray(vector, dtype=np.float32).tobytes()
+        return np.asarray(vector, dtype=np.float32)
+
+    def embed(self, text: str) -> bytes:
+        """Encode text into a normalized 384-d float32 byte vector."""
+        return self.embed_vector(text).tobytes()
 
     async def ensure_index(self) -> bool:
         """Create the Redis Vector Search index on startup if it does not exist."""

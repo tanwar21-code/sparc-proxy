@@ -17,6 +17,7 @@ class ChatResponse(BaseModel):
 
     answer: str
     routed_to: str
+    complexity_score: float | None = None
     cache_hit: bool = False
     similarity_score: float | None = None
     latency_ms: float
@@ -28,3 +29,20 @@ class HealthResponse(BaseModel):
     api: Literal["ok"]
     redis: Literal["connected", "degraded"]
     ollama: Literal["connected", "degraded"]
+
+
+class MetricsResponse(BaseModel):
+    """Aggregated routing, cost-savings, and latency metrics from SQLite."""
+
+    total_requests: int
+    cache_hit_rate_pct: float
+    local_slm_rate_pct: float
+    frontier_rate_pct: float
+    total_baseline_cost_usd: float
+    total_actual_cost_usd: float
+    estimated_cost_saved_usd: float
+    cost_savings_pct: float
+    avg_latency_ms: float
+    p50_latency_ms: float
+    p95_latency_ms: float
+    p99_latency_ms: float

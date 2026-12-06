@@ -14,5 +14,52 @@ services:
       timeout: 5s
       retries: 5
 
+  sparc-proxy:
+    build: .
+    container_name: sparc-proxy
+    ports:
+      - "8000:8000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      REDIS_URL: redis://redis:6379
+      OLLAMA_URL: http://host.docker.internal:11434/v1/chat/completions
+      SPARC_METRICS_DB: /app/data/sparc_metrics.db
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./models:/app/models
+      - sparc_metrics_data:/app/data
+      - hf_model_cache:/root/.cache/huggingface
+    depends_on:
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:8000/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 45s
+
+  sparc-dashboard:
+    build: .
+    container_name: sparc-dashboard
+    command: ["streamlit", "run", "dashboard.py", "--server.address", "0.0.0.0", "--server.port", "8501"]
+    ports:
+      - "8501:8501"
+    environment:
+      SPARC_API_URL: http://sparc-proxy:8000
+      SPARC_METRICS_DB: /app/data/sparc_metrics.db
+    volumes:
+      - sparc_metrics_data:/app/data
+    depends_on:
+      sparc-proxy:
+        condition: service_healthy
+    restart: unless-stopped
+
 volumes:
   sparc_redis_data:
+  sparc_metrics_data:
+  hf_model_cache:

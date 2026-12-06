@@ -90,11 +90,25 @@ async def generate_with_fallback(
     prompt: str,
     *,
     force_frontier: bool = False,
+    allow_fallback: bool = True,
 ) -> tuple[str, str]:
-    """Route prompt to local SLM or Frontier LLM with automatic fallback on local failure."""
+    """Route prompt to local SLM or Frontier LLM with automatic bidirectional fallback."""
     if force_frontier:
-        answer = await call_frontier_llm(prompt)
-        return answer, f"frontier_llm ({settings.frontier_model})"
+        try:
+            answer = await call_frontier_llm(prompt)
+            return answer, f"frontier_llm ({settings.frontier_model})"
+        except LLMClientError as exc:
+            if not allow_fallback:
+                raise
+            logger.warning(
+                "Frontier LLM call failed (status=%s); falling back to local SLM.",
+                exc.status_code,
+            )
+            try:
+                answer = await call_local_slm(prompt)
+                return answer, "local_slm_fallback"
+            except (httpx.TimeoutException, httpx.RequestError, httpx.HTTPStatusError, LLMClientError):
+                raise exc
 
     try:
         answer = await call_local_slm(prompt)

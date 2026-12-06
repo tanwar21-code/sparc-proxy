@@ -3,6 +3,7 @@
 from datetime import datetime, timezone
 import logging
 import math
+import os
 from pathlib import Path
 import sqlite3
 
@@ -10,7 +11,7 @@ import numpy as np
 
 logger = logging.getLogger(__name__)
 
-DB_PATH = Path("sparc_metrics.db")
+DB_PATH = Path(os.getenv("SPARC_METRICS_DB", "sparc_metrics.db"))
 
 # Hypothetical GPT-4o baseline pricing ($2.50 / 1M input tokens, $10.00 / 1M output tokens)
 BASELINE_INPUT_COST_PER_M = 2.50

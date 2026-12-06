@@ -133,11 +133,12 @@ async def proxy_chat(
         router_latency_ms,
     )
 
-    # Stage 4: Route to Local SLM (0, with fallback) or Frontier Cloud API (1)
+    # Stage 4: Route to Local SLM (0, with fallback) or Frontier Cloud API (1, with fallback unless force_frontier)
     try:
         answer, routed_to = await generate_with_fallback(
             request.prompt,
             force_frontier=(label == 1),
+            allow_fallback=not request.force_frontier,
         )
     except LLMClientError as exc:
         raise HTTPException(status_code=exc.status_code, detail=str(exc)) from exc

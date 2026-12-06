@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import html
 import os
 from typing import Any
 
@@ -168,7 +169,7 @@ def _route_badge_html(routed_to: str) -> str:
         cls = "badge-local"
     else:
         cls = "badge-frontier"
-    return f'<span class="route-badge {cls}">{routed_to}</span>'
+    return f'<span class="route-badge {cls}">{html.escape(routed_to)}</span>'
 
 
 health = _fetch_health()
@@ -350,6 +351,9 @@ def _render_telemetry_section() -> None:
             }
         )
         table_df["Timestamp (UTC)"] = table_df["Timestamp (UTC)"].str.slice(0, 19).str.replace("T", " ")
+        table_df["Similarity Score"] = table_df["Similarity Score"].map(
+            lambda v: "—" if pd.isna(v) else f"{float(v):.4f}"
+        )
         table_df["Latency (ms)"] = table_df["Latency (ms)"].map(lambda v: round(float(v), 2))
         st.dataframe(table_df, width="stretch", hide_index=True)
 
@@ -415,7 +419,8 @@ with tab_tester:
         res = latest["response"]
 
         st.markdown("---")
-        st.markdown(f"**Prompt:** `{latest['prompt']}`")
+        st.markdown("**Prompt:**")
+        st.code(latest["prompt"], language=None)
         st.markdown(f"**Route Handled:** {_route_badge_html(res['routed_to'])}", unsafe_allow_html=True)
 
         m1, m2, m3, m4 = st.columns(4)

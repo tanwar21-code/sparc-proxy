@@ -3,6 +3,7 @@
 from dataclasses import dataclass
 import logging
 import re
+import time
 import uuid
 
 import numpy as np
@@ -72,14 +73,31 @@ class CacheHit:
 class RedisConnection:
     """Manages an async Redis client that degrades gracefully when unreachable."""
 
+    COOLDOWN_SECONDS = 10.0
+
     def __init__(self, url: str = settings.redis_url) -> None:
         self._url = url
         self._client: Redis | None = None
+        self._last_failure_ts: float | None = None
 
     @property
     def client(self) -> Redis | None:
         """Return the underlying Redis client if initialized."""
         return self._client
+
+    def is_in_cooldown(self) -> bool:
+        """Return True when Redis recently failed and is in short degraded cooldown."""
+        if self._last_failure_ts is None:
+            return False
+        return (time.monotonic() - self._last_failure_ts) < self.COOLDOWN_SECONDS
+
+    def mark_unhealthy(self) -> None:
+        """Record a Redis failure timestamp to avoid repeated TCP stalls."""
+        self._last_failure_ts = time.monotonic()
+
+    def mark_healthy(self) -> None:
+        """Clear any active Redis failure cooldown."""
+        self._last_failure_ts = None
 
     def connect(self) -> Redis | None:
         """Lazily initialize the async Redis client without raising on failure."""
@@ -96,6 +114,7 @@ class RedisConnection:
         except Exception as exc:
             logger.warning("Failed to initialize Redis client (%s): %s", self._url, exc)
             self._client = None
+            self.mark_unhealthy()
         return self._client
 
     async def ping(self) -> bool:
@@ -104,8 +123,12 @@ class RedisConnection:
         if client is None:
             return False
         try:
-            return bool(await client.ping())
+            ok = bool(await client.ping())
+            if ok:
+                self.mark_healthy()
+            return ok
         except (RedisError, OSError, TimeoutError) as exc:
+            self.mark_unhealthy()
             logger.warning(
                 "Redis unavailable at %s; continuing in degraded mode: %s",
                 self._url,
@@ -135,6 +158,7 @@ class SemanticCache:
     def __init__(self, redis_conn: RedisConnection) -> None:
         self._redis = redis_conn
         self._model: SentenceTransformer | None = None
+        self._index_ensured = False
 
     @property
     def is_model_loaded(self) -> bool:
@@ -172,6 +196,7 @@ class SemanticCache:
 
         try:
             await client.ft(self.INDEX_NAME).info()
+            self._index_ensured = True
             return True
         except RedisError:
             pass
@@ -199,16 +224,22 @@ class SemanticCache:
                 fields=schema,
                 definition=definition,
             )
+            self._index_ensured = True
             logger.info("Created Redis vector index %s", self.INDEX_NAME)
             return True
         except (RedisError, OSError, TimeoutError) as exc:
+            self._redis.mark_unhealthy()
             logger.warning("Failed to create Redis vector index: %s", exc)
             return False
 
     async def lookup(self, vector_bytes: bytes) -> CacheHit | None:
         """Query Redis KNN (top 1) and return a CacheHit if similarity meets threshold."""
+        if self._redis.is_in_cooldown():
+            return None
         client = self._redis.connect()
         if client is None:
+            return None
+        if not self._index_ensured and not await self.ensure_index():
             return None
 
         query = (
@@ -222,7 +253,9 @@ class SemanticCache:
                 query,
                 query_params={"vec": vector_bytes},
             )
+            self._redis.mark_healthy()
         except (RedisError, OSError, TimeoutError) as exc:
+            self._redis.mark_unhealthy()
             logger.warning("Redis vector lookup failed; falling back to LLM: %s", exc)
             return None
 
@@ -249,8 +282,12 @@ class SemanticCache:
         vector_bytes: bytes,
     ) -> None:
         """Persist prompt, answer, metadata, and vector in Redis with configured TTL."""
+        if self._redis.is_in_cooldown():
+            return
         client = self._redis.connect()
         if client is None:
+            return
+        if not self._index_ensured and not await self.ensure_index():
             return
 
         key = f"{self.KEY_PREFIX}{uuid.uuid4().hex}"
@@ -267,7 +304,9 @@ class SemanticCache:
                 )
                 pipe.expire(key, settings.cache_ttl_seconds)
                 await pipe.execute()
+            self._redis.mark_healthy()
         except (RedisError, OSError, TimeoutError) as exc:
+            self._redis.mark_unhealthy()
             logger.warning("Failed to store entry in Redis cache: %s", exc)
 
 

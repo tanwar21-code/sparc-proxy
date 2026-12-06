@@ -72,6 +72,7 @@ def _connect(db_path: Path = DB_PATH) -> sqlite3.Connection:
 
 def init_db(db_path: Path = DB_PATH) -> None:
     """Create the request_logs table if it does not already exist."""
+    db_path.parent.mkdir(parents=True, exist_ok=True)
     with _connect(db_path) as conn:
         conn.execute("PRAGMA journal_mode=WAL;")
         conn.execute(
@@ -92,6 +93,30 @@ def init_db(db_path: Path = DB_PATH) -> None:
     logger.info("Initialized SQLite metrics database at %s", db_path)
 
 
+def _insert_request_row(
+    db_path: Path,
+    values: tuple[str, str, str, float, float | None, float, float],
+) -> None:
+    """Execute a single request_logs INSERT statement."""
+    with _connect(db_path) as conn:
+        conn.execute(
+            """
+            INSERT INTO request_logs (
+                timestamp,
+                prompt_preview,
+                route_taken,
+                latency_ms,
+                similarity_score,
+                estimated_baseline_cost_usd,
+                actual_cost_usd
+            )
+            VALUES (?, ?, ?, ?, ?, ?, ?)
+            """,
+            values,
+        )
+        conn.commit()
+
+
 def log_request(
     prompt: str,
     answer: str,
@@ -103,35 +128,22 @@ def log_request(
     """Persist a single completed request record to SQLite (safe for BackgroundTasks)."""
     route_taken = normalize_route(routed_to)
     baseline_cost, actual_cost = estimate_costs(prompt, answer, route_taken)
-    timestamp = datetime.now(timezone.utc).isoformat()
-    prompt_preview = prompt[:100]
+    values = (
+        datetime.now(timezone.utc).isoformat(),
+        prompt[:100],
+        route_taken,
+        float(latency_ms),
+        similarity_score,
+        baseline_cost,
+        actual_cost,
+    )
 
     try:
-        with _connect(db_path) as conn:
-            conn.execute(
-                """
-                INSERT INTO request_logs (
-                    timestamp,
-                    prompt_preview,
-                    route_taken,
-                    latency_ms,
-                    similarity_score,
-                    estimated_baseline_cost_usd,
-                    actual_cost_usd
-                )
-                VALUES (?, ?, ?, ?, ?, ?, ?)
-                """,
-                (
-                    timestamp,
-                    prompt_preview,
-                    route_taken,
-                    float(latency_ms),
-                    similarity_score,
-                    baseline_cost,
-                    actual_cost,
-                ),
-            )
-            conn.commit()
+        try:
+            _insert_request_row(db_path, values)
+        except sqlite3.OperationalError:
+            init_db(db_path)
+            _insert_request_row(db_path, values)
     except sqlite3.Error as exc:
         logger.warning("Failed to write request metric to SQLite: %s", exc)
 

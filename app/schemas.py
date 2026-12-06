@@ -2,7 +2,7 @@
 
 from typing import Literal
 
-from pydantic import BaseModel
+from pydantic import BaseModel, field_validator
 
 
 class PromptRequest(BaseModel):
@@ -10,6 +10,15 @@ class PromptRequest(BaseModel):
 
     prompt: str
     force_frontier: bool = False
+
+    @field_validator("prompt")
+    @classmethod
+    def validate_non_empty_prompt(cls, value: str) -> str:
+        """Reject empty or whitespace-only prompts before hitting cache or LLMs."""
+        stripped = value.strip()
+        if not stripped:
+            raise ValueError("Prompt must not be empty or whitespace-only.")
+        return stripped
 
 
 class ChatResponse(BaseModel):
